@@ -8,4 +8,6 @@ public static class EstatePolicy
     public const int IncreasingPopulationThreshold = 70;
     public const int DecreasingPopulationThreshold = 30;
     public const int CriticalRebellionThreshold = 10;
+
+    public const int CriticalFinancialCrisisThreshold = 100;
 }
