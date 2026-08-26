@@ -1,79 +1,25 @@
 ﻿using Chancellery.Domain;
 
-const string appVersion = "1.0.0";
+const string appVersion = "1.0.1";
 
-Console.WriteLine($"Chancellery, Version: {appVersion}");
+Console.WriteLine($"Chancellery v{appVersion}");
 
-foreach (TaxRate taxRate in Enum.GetValues<TaxRate>())
+try
 {
-    Console.WriteLine($"TaxRate: {taxRate} = {(int)taxRate}");
+Lord lord1 = new Lord("Szczur", "Szczurów", 1000, -500, TaxRate.Medium, RationSize.Medium);
 }
-
-foreach (RationSize rationSize in Enum.GetValues<RationSize>())
+catch (ArgumentOutOfRangeException ex)
 {
-    Console.WriteLine($"RationSize: {rationSize} = {(int)rationSize}");
+    Console.WriteLine($"Error creating Lord: {ex.Message}");
 }
 
 try
 {
-    Lord lord2 = new Lord
-    {
-        Name = "   ",
-        LandName = "Estate A",
-        Treasury = 500,
-        Population = 1000,
-        TaxRate = TaxRate.Medium,
-        RationSize = RationSize.Medium,
-        Happiness = 50
-    };
-}catch (ArgumentException ex)
-{ 
-    Console.WriteLine(ex.Message); 
+Lord lord2 = new Lord("Szczur", "Szczurów", 1000, 500, TaxRate.Medium, RationSize.Medium);
+Console.WriteLine($"{lord2.ToString()}");
+}
+catch (ArgumentOutOfRangeException ex)
+{
+    Console.WriteLine($"Error creating Lord: {ex.Message}");
 }
 
-Lord lord1 = new Lord
-{
-    Name = "Lord A",
-    LandName = "Estate A",
-    Treasury = 55,
-    Population = 1000,
-    TaxRate = TaxRate.Medium,
-    RationSize = RationSize.Medium,
-    Happiness = 50
-};
-
-Console.WriteLine($"Lord1: {lord1.Name}, Treasury: {lord1.Treasury}, Population: {lord1.Population}, Financial Crisis: {lord1.IsInFinancialCrisis}");
-
-try
-{
-    Lord lord3 = new Lord
-    {
-        Name = "ghgfhfg",
-        LandName = "Estate C",
-        Treasury = -500,
-        Population = 1000,
-        TaxRate = TaxRate.Medium,
-        RationSize = RationSize.Medium,
-        Happiness = 50
-    };
-}catch (ArgumentException ex)
-{ 
-    Console.WriteLine(ex.Message); 
-}
-
-try
-{
-    Lord lord2 = new Lord
-    {
-        Name = "Lord B",
-        LandName = "   ",
-        Treasury = 500,
-        Population = 1000,
-        TaxRate = TaxRate.Medium,
-        RationSize = RationSize.Medium,
-        Happiness = 50
-    };
-}catch (ArgumentException ex)
-{ 
-    Console.WriteLine(ex.Message); 
-}
