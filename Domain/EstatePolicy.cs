@@ -10,4 +10,6 @@ public static class EstatePolicy
     public const int CriticalRebellionThreshold = 10;
 
     public const int CriticalFinancialCrisisThreshold = 100;
+
+    public const int TargetWealthPerCapita = 1000;
 }

@@ -22,7 +22,7 @@ public class Lord
         }
     }
 
-    public int Treasury
+    public decimal Treasury
     {
         get;
         private set
@@ -59,9 +59,9 @@ public class Lord
         }
     }
 
-    public bool IsInFinancialCrisis { get => Treasury < EstatePolicy.CriticalFinancialCrisisThreshold; }
+    public bool IsInFinancialCrisis => Treasury < EstatePolicy.CriticalFinancialCrisisThreshold; 
 
-    public Lord(string name, string landName, int treasury, int population, TaxRate taxRate = TaxRate.Medium, RationSize rationSize = RationSize.Medium)
+    public Lord(string name, string landName, decimal treasury, int population, TaxRate taxRate = TaxRate.Medium, RationSize rationSize = RationSize.Medium)
     {
         Name = name;
         LandName = landName;
@@ -72,20 +72,19 @@ public class Lord
         Happiness = EstatePolicy.DefaultHappiness;
     }
 
-    public float GatherTaxes()
+    public decimal GatherTaxes()
     {
-        int income = this.Population * 100 * (int)this.TaxRate / 100;
-        this.Treasury += income;
+        decimal income = Population * 1m * (int)TaxRate / 100;
+        Treasury += income;
         return income;
     }
 
     public void ChangeHappiness(int amount)
     {
-        this.Happiness = Math.Clamp(Happiness + amount, EstatePolicy.MinHappiness, EstatePolicy.MaxHappiness);
-        
+        Happiness = Math.Clamp(Happiness + amount, EstatePolicy.MinHappiness, EstatePolicy.MaxHappiness);
     }
 
-    public void BuildHouse(int cost, int populationIncrease)
+    public void BuildHouse(decimal cost, int populationIncrease)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(cost);
         ArgumentOutOfRangeException.ThrowIfNegative(populationIncrease);
@@ -94,7 +93,7 @@ public class Lord
         {
             throw new InvalidOperationException($"Not enough funds: {Treasury} available, {cost} required.");
         }
-        this.Treasury -= cost;
-        this.Population += populationIncrease;
+        Treasury -= cost;
+        Population += populationIncrease;
     }
 }
