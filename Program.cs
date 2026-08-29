@@ -4,25 +4,13 @@ const string appVersion = "1.0.1";
 
 Console.WriteLine($"Chancellery v{appVersion}");
 
-try
-{
-Lord lord1 = new Lord("Szczur", "Szczurów", 660, 1000, TaxRate.High, RationSize.Low);
-Console.WriteLine(EstateRatingCalculator.DescribeEstateRating(lord1));
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Error creating Lord: {ex.Message}");
-}
+Stockpile stockpile = new Stockpile(100, 200, 300, 400);
 
-try
-{
-Lord lord2 = new Lord("Wilk", "Wilków", 1200, 5000000, TaxRate.Medium, RationSize.Medium);
-Console.WriteLine(EstateRatingCalculator.DescribeEstateRating(lord2));
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Error creating Lord: {ex.Message}");
-}
+stockpile.AddResource(ResourceType.Food, 50);
 
+stockpile.AddResource(ResourceType.Food, 100000);
 
+Console.WriteLine($"{stockpile.GetResourceAmount(ResourceType.Wood)}");
+
+Console.WriteLine($"Is Food full: {stockpile.IsFull(ResourceType.Food)}");
 
