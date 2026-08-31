@@ -1,16 +1,11 @@
 ﻿using Chancellery.Domain;
+using Chancellery.Reports;
 
-const string appVersion = "1.0.1";
+const string appVersion = "1.0.2";
 
 Console.WriteLine($"Chancellery v{appVersion}");
 
+Lord lord = new Lord("Szczur", "Ziemie Szczura", 1000, 1500, TaxRate.VeryHigh, RationSize.Low);
 Stockpile stockpile = new Stockpile(100, 200, 300, 400);
 
-stockpile.AddResource(ResourceType.Food, 50);
-
-stockpile.AddResource(ResourceType.Food, 100000);
-
-Console.WriteLine($"{stockpile.GetResourceAmount(ResourceType.Wood)}");
-
-Console.WriteLine($"Is Food full: {stockpile.IsFull(ResourceType.Food)}");
-
+EstateReport.GenerateReport(lord, stockpile);
